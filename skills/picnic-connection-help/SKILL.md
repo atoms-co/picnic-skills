@@ -4,8 +4,8 @@ description: >-
   Diagnose problems using the Picnic MCP server — missing tools, sign-in
   errors, unclear failures — and point the eater to the Picnic website for
   anything the tools can't do. Use when a Picnic tool errors, the tool list is
-  empty or stale, or the eater asks for something no tool does. For sending
-  feedback to the Picnic team, see picnic-feedback.
+  empty or stale, or the eater asks for something no tool does. For passing on
+  feedback the eater asks to send to the Picnic team, see picnic-feedback.
 model: opus
 ---
 
@@ -27,7 +27,7 @@ Use the Picnic tools exposed by the connected client. Tool names may include a c
 | `UNAVAILABLE` / "temporarily unavailable" | A backend is restarting or busy | Retry shortly; don't retry in a tight loop |
 | `RESOURCE_EXHAUSTED` saying a tool was called too often | Picnic's per-eater rate limit for that tool (`details.window`, `details.limit`) | Stop calling that tool; wait `details.retry_after_seconds` when given, else until the window passes. Tell the eater, and don't retry in a loop or spread the calls across other tools |
 | `FAILED_PRECONDITION` for anything else (an order refused, a cart Picnic can't price, an empty or moved cart) | Picnic needs something settled first; the message says what | Tell the eater what the tool said, and give them the website link too (see below) |
-| `INTERNAL` | Something broke on Picnic's side | Retry once; if it persists, report it with `picnic_feedback` and give the eater the website link (see below) |
+| `INTERNAL` | Something broke on Picnic's side | Retry once; if it persists, tell the eater and give them the website link (see below) |
 | `NOT_FOUND` naming valid window ids | A stale or made-up `window_id` | Use one of the ids listed, or call `picnic_get_delivery_windows` again |
 
 Report errors as what the tool said. Don't guess at causes you can't see, and
@@ -70,11 +70,6 @@ say you can't produce a link right now rather than guessing one. Don't invent
 a different Picnic URL or describe where the feature lives on the site; just
 hand over the link.
 
-Then, with the eater's consent as in `picnic-feedback`, report the gap with
-`picnic_feedback` (`kind: missing_tool`) so the team hears about it, leaving
-out personal or payment details the request may have contained.
-
-Use `picnic_feedback` to report a missing tool, a result that fell short, or
-something the eater asked you to pass on. How to write it, and how the eater's
-consent works — their client's prompt asks by default, "always" or "never" on
-their say-so — is in `picnic-feedback`.
+Don't report the gap to the Picnic team yourself. If the eater asks you to tell
+Picnic about it, or about anything else, `picnic-feedback` says how to pass
+their feedback on.

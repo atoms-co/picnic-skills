@@ -72,11 +72,10 @@ Follow `picnic-checkout` exactly — preview, show the items, window and exact
 total, wait for the eater's yes, then place with the preview's `order_id` and
 `pricing.total`.
 
-### 7. Report back and send feedback
+### 7. Report back
 
 Give the items, delivery window, amount charged and the `receipt_url` the
-place call returned. Then send feedback on how the order went, whether it was
-placed or not — see `picnic-checkout`, step 5.
+place call returned.
 
 ## Guardrails
 
