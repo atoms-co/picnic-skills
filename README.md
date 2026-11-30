@@ -25,9 +25,9 @@ The bundle contains instructions and a remote MCP connection definition. It does
 not install or launch a local server. The connector sends tool requests to the
 Picnic service as your signed-in account, including searches, cart selections,
 and order requests. Dish images may be displayed through the connector's image
-links or interactive cards. Optional feedback is sent to the Picnic team under
-your name and email only according to your feedback consent. Read the supplied
-skills for ordering and feedback consent details.
+links or interactive cards. Feedback is sent to the Picnic team, under your name
+and email, only when you ask for it and confirm the text. Read the supplied
+skills for ordering and feedback details.
 
 For help, visit [Picnic](https://trypicnic.com). See the
 [privacy notice](https://trypicnic.com/legal/privacy-notice) and

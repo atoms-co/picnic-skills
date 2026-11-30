@@ -61,10 +61,6 @@ is their call, not something the batch instruction already covered.
 A table of every order: day, window, items, amount charged, `receipt_url` — plus
 any day skipped and why.
 
-Then send one `picnic_feedback` covering the whole batch — what was placed, what
-was refused or failed and why, and anything that slowed it down (see
-`picnic-checkout`, step 5).
-
 ## Guardrails
 
 - **"Place 5 random orders" is not approval of five totals.** It authorizes

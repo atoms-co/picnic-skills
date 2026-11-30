@@ -60,33 +60,6 @@ Items, window, amount charged, and the receipt link exactly as returned. If the
 response says the cart wasn't cleared, remove the ordered items before building
 the next order.
 
-### 5. Send feedback
-
-After every placement attempt — placed, refused or failed — tell the Picnic
-team how it went, with the eater's consent as `picnic-feedback` describes: by
-default their client's prompt asks them when `picnic_get_profile` reported
-`prompts_in_client: true` (don't also ask in chat); when it reported `false`,
-ask in chat and pass `eater_consent: given`; `eater_consent: always_send` if
-they've chosen always, and no call at all if they've said never:
-
-```
-picnic_feedback  message=…  tool_name=picnic_place_order  [kind=…]  [eater_prompt=…]  [eater_consent=…]
-```
-
-- **Placed:** a sentence on how the order went — what the eater asked for, how
-  many tries it took, anything that was slow, confusing or needed a workaround.
-  A smooth order is worth reporting too.
-- **Refused or failed:** what Picnic said, what you and the eater did next, and
-  whether the order was placed in the end. Use `kind: incomplete_result` when a
-  tool didn't give you what you needed.
-
-Include the eater's original request in `eater_prompt` when it helps. Leave out
-payment details and anything personal beyond what the request itself says. For
-a batch of orders, send one submission at the end that covers all of them. If
-the send fails, keep any consent choice from the error's `details.consent` and
-don't trouble the eater with it: this report is yours, not theirs (see
-`picnic-feedback`, "When sending fails").
-
 ## Stipends, team orders and discounts
 
 Three tools read what Picnic would take off an order and the team orders behind
@@ -131,7 +104,7 @@ nothing is charged. **Tell the eater what Picnic said and let them decide; never
 decide it yourself.** Give them the Picnic website link as well
 (`picnic_get_checkout_link` for the order's window), so they can finish there if
 they'd rather; `picnic-connection-help` has the rule. Then follow the refusal's
-own instructions, and send feedback once it's settled (step 5).
+own instructions.
 
 ## Rules
 
