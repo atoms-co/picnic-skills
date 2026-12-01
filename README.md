@@ -17,7 +17,7 @@ Try “Show me lunch options for tomorrow”, “Add this meal to my cart”, or
 upcoming orders”. The plugin previews the order and asks you to approve the exact
 total before placing it. Production orders charge your saved payment method.
 Use the Picnic website for account settings and operations the connector does
-not provide, including cancellation.
+not provide.
 
 ## Connection and data
 
