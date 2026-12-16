@@ -5,10 +5,12 @@
       "extensions": {
         "com.openai": {
           "auth": {
+            "authorizationUrl": "https://trypicnic.auth.atoms.co/api/oauth2/v2/authorize",
             "client": {
               "clientId": "be584632-ec1e-4979-8447-47148cce852e",
               "mode": "provided"
             },
+            "tokenUrl": "https://trypicnic.auth.atoms.co/api/oauth2/v2/token",
             "type": "oauth"
           }
         }
