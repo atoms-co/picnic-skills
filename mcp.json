@@ -5,10 +5,34 @@
       "extensions": {
         "com.openai": {
           "auth": {
+            "authorizationResponseIssParameterSupported": false,
+            "authorizationServerBase": "https://trypicnic.auth.atoms.co",
+            "authorizationUrl": "https://trypicnic.auth.atoms.co/api/oauth2/v2/authorize",
+            "baseScopes": [],
             "client": {
               "clientId": "be584632-ec1e-4979-8447-47148cce852e",
-              "mode": "provided"
+              "mode": "provided",
+              "tokenEndpointAuthMethod": "none"
             },
+            "defaultScopes": [
+              "email",
+              "openid",
+              "profile"
+            ],
+            "oidcConfigurationUrl": "https://trypicnic.auth.atoms.co/.well-known/openid-configuration",
+            "oidcEnabled": true,
+            "oidcUserinfoEndpoint": "https://trypicnic.auth.atoms.co/api/oauth2/v2/userinfo",
+            "resource": "https://order.trypicnic.com/api/picnic-mcp/mcp",
+            "scopesSupported": [
+              "email",
+              "openid",
+              "profile"
+            ],
+            "tokenEndpointAuthMethodsSupported": [
+              "client_secret_basic",
+              "none"
+            ],
+            "tokenUrl": "https://trypicnic.auth.atoms.co/api/oauth2/v2/token",
             "type": "oauth"
           }
         }
